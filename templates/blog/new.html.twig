@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer un Article{% endblock %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+    <h1>Créer un Article</h1>
+
+    {{ form_start(form) }}
+        {{ form_row(form.title) }}
+        {{ form_row(form.content) }}
+        {{ form_row(form.image) }}
+
+        <button type="submit" class="btn btn-success">
+            Enregistrer
+        </button>
+
+        <a href="{{ path('blog_index') }}" class="btn btn-secondary">
+            Annuler
+        </a>
+    {{ form_end(form) }}
+
+</div>
+
+{% endblock %}

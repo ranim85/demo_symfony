@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Articles{% endblock %}
+
+{% block body %}
+
+<div class="container mt-4">
+
+    <h1>Liste des Articles</h1>
+
+    <a href="{{ path('blog_new') }}" class="btn btn-success mb-3">
+        Nouvel Article
+    </a>
+
+    {% for article in articles %}
+        <div class="card mb-3 p-3">
+
+            <h3>{{ article.title }}</h3>
+
+            <p>
+                Edité le {{ article.createdAt|date("d/m/Y") }}
+                à {{ article.createdAt|date("H:i") }}
+            </p>
+
+            <img src="{{ article.image }}" width="150" class="mb-2">
+
+            <p>{{ article.content|slice(0,150) }}...</p>
+
+            <a href="{{ path('blog_show', {id: article.id}) }}" class="btn btn-primary">
+                Lire
+            </a>
+
+            <a href="{{ path('blog_edit', {id: article.id}) }}" class="btn btn-warning">
+                Modifier
+            </a>
+
+            <form method="post"
+                  action="{{ path('blog_delete', {id: article.id}) }}"
+                  style="display:inline-block;"
+                  onsubmit="return confirm('Confirmer la suppression ?');">
+
+                <input type="hidden"
+                       name="_token"
+                       value="{{ csrf_token('delete' ~ article.id) }}">
+
+                <button class="btn btn-danger">
+                    Supprimer
+                </button>
+            </form>
+
+        </div>
+    {% else %}
+        <p>Aucun article disponible.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

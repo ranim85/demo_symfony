@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+
+    {# ====================== Détails de l'article ====================== #}
+    <div class="card mb-4">
+        <div class="card-header">
+            <h2>{{ article.title }}</h2>
+            <small>Publié le {{ article.createdAt|date('d/m/Y H:i') }}</small>
+            {% if article.category %}
+                <span class="badge bg-info">Catégorie : {{ article.category.title }}</span>
+            {% endif %}
+        </div>
+        <div class="card-body">
+            {% if article.image %}
+                <img src="{{ article.image }}" class="img-fluid mb-3" alt="Image de l'article">
+            {% endif %}
+            <p>{{ article.content|nl2br }}</p>
+        </div>
+    </div>
+
+    {# ====================== Liste des commentaires ====================== #}
+    <div class="comments-section mb-4">
+        <h3>Commentaires ({{ comments|length }})</h3>
+
+        {% if comments is empty %}
+            <div class="alert alert-info">Aucun commentaire pour le moment.</div>
+        {% else %}
+            {% for comment in comments %}
+                <div class="card mb-2">
+                    <div class="card-body">
+                        <h5>{{ comment.title }}</h5>
+                        <strong>{{ comment.author }}</strong>
+                        <small class="text-muted">le {{ comment.createdAt|date('d/m/Y H:i') }}</small>
+                        <p class="mt-2">{{ comment.content|nl2br }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    {# ====================== Formulaire d'ajout ====================== #}
+    <div class="card">
+        <div class="card-header">Ajouter un commentaire</div>
+        <div class="card-body">
+            {{ form_start(commentForm) }}
+                {{ form_row(commentForm.title) }}
+                {{ form_row(commentForm.content) }}
+                {{ form_row(commentForm.author) }}
+                <button type="submit" class="btn btn-primary">Publier</button>
+            {{ form_end(commentForm) }}
+        </div>
+    </div>
+
+    <a href="{{ path('blog_index') }}" class="btn btn-secondary mt-3">Retour</a>
+
+</div>
+{% endblock %}
